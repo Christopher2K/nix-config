@@ -84,6 +84,9 @@
     proton-drive-sync.url = "github:Christopher2K/proton-drive-sync-linux";
     proton-drive-sync.inputs.nixpkgs.follows = "nixpkgs";
 
+    polyglot.url = "github:Christopher2K/polyglot";
+    polyglot.inputs.nixpkgs.follows = "nixpkgs";
+
     herdr.url = "github:ogulcancelik/herdr";
     herdr.inputs.nixpkgs.follows = "nixpkgs";
 

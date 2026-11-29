@@ -1,4 +1,8 @@
-{ config, ... }:
+{
+  inputs,
+  config,
+  ...
+}:
 let
   helpers = config.flake.helpers;
 in
@@ -52,7 +56,11 @@ in
     };
 
     linux = { pkgs, ... }: {
-      home.packages = with pkgs; [ uxplay ];
+      home.packages = with pkgs; [
+        uxplay
+        # Real-time translated captions overlay for streamers (x86_64-linux release build).
+        inputs.polyglot.packages.${pkgs.system}.polyglot
+      ];
 
       programs.obs-studio = {
         enable = true;

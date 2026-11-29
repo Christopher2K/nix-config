@@ -1141,6 +1141,26 @@
         "type": "github"
       }
     },
+    "polyglot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795973654,
+        "narHash": "sha256-kyXkIGKJupKN73zhOvNAiEta+OMO93DGbMRHaB16z9Y=",
+        "owner": "Christopher2K",
+        "repo": "polyglot",
+        "rev": "26c0affd61e078c4e2e7aa0231ff97830a806c11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Christopher2K",
+        "repo": "polyglot",
+        "type": "github"
+      }
+    },
     "proton-cachyos": {
       "inputs": {
         "nixpkgs": [
@@ -1207,6 +1227,7 @@
         "opencode": "opencode",
         "paneru": "paneru",
         "pippin": "pippin",
+        "polyglot": "polyglot",
         "proton-cachyos": "proton-cachyos",
         "proton-drive-sync": "proton-drive-sync",
         "sqlit": "sqlit",
