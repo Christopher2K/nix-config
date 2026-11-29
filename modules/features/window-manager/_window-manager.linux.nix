@@ -36,6 +36,133 @@ let
       fi
     '';
   };
+
+  # niri's XWayland (xwayland-satellite) never publishes the EWMH
+  # _NET_CLIENT_LIST root property, so X11 clients that locate their own
+  # window through it break. The Ankama ScreenManager plugin (Dofus 3) is one:
+  # its display callbacks fail to register, options loading then reads an empty
+  # display list and the game dies with "Exception has been thrown by the
+  # target of an invocation". Publish the property from here instead. The
+  # helper exits immediately when a real window manager advertises it.
+  ewmhClientList = pkgs.stdenv.mkDerivation {
+    pname = "ewmh-client-list";
+    version = "0.1.0";
+
+    src = pkgs.writeText "ewmh-client-list.c" ''
+      #include <X11/Xlib.h>
+      #include <X11/Xatom.h>
+      #include <stdio.h>
+      #include <stdlib.h>
+
+      static Display *dpy;
+      static Window root;
+      static Atom client_list, client_list_stacking, supported;
+
+      /* Publish the mapped, non-override-redirect top-level windows. */
+      static void publish(void) {
+        Window root_ret, parent_ret, *children = NULL;
+        unsigned int count = 0;
+        if (!XQueryTree(dpy, root, &root_ret, &parent_ret, &children, &count))
+          return;
+
+        Window *list = calloc(count + 1, sizeof(Window));
+        unsigned int kept = 0;
+        for (unsigned int i = 0; i < count; i++) {
+          XWindowAttributes attrs;
+          if (!XGetWindowAttributes(dpy, children[i], &attrs))
+            continue;
+          if (attrs.map_state != IsViewable || attrs.override_redirect)
+            continue;
+          list[kept++] = children[i];
+        }
+        if (children)
+          XFree(children);
+
+        XChangeProperty(dpy, root, client_list, XA_WINDOW, 32, PropModeReplace,
+                        (unsigned char *)list, (int)kept);
+        XChangeProperty(dpy, root, client_list_stacking, XA_WINDOW, 32,
+                        PropModeReplace, (unsigned char *)list, (int)kept);
+        XFlush(dpy);
+        free(list);
+      }
+
+      /* True when a window manager already owns the property. */
+      static int managed_elsewhere(void) {
+        Atom type;
+        int format;
+        unsigned long count = 0, remaining = 0;
+        unsigned char *data = NULL;
+        if (XGetWindowProperty(dpy, root, supported, 0, 4096, False, XA_ATOM,
+                               &type, &format, &count, &remaining,
+                               &data) != Success)
+          return 0;
+
+        int found = 0;
+        for (unsigned long i = 0; i < count; i++)
+          if (((Atom *)data)[i] == client_list)
+            found = 1;
+        if (data)
+          XFree(data);
+        return found;
+      }
+
+      int main(void) {
+        dpy = XOpenDisplay(NULL);
+        if (!dpy) {
+          fputs("ewmh-client-list: cannot open display\n", stderr);
+          return 1;
+        }
+        root = DefaultRootWindow(dpy);
+        client_list = XInternAtom(dpy, "_NET_CLIENT_LIST", False);
+        client_list_stacking =
+            XInternAtom(dpy, "_NET_CLIENT_LIST_STACKING", False);
+        supported = XInternAtom(dpy, "_NET_SUPPORTED", False);
+
+        if (managed_elsewhere()) {
+          XCloseDisplay(dpy);
+          return 0;
+        }
+
+        XSelectInput(dpy, root, SubstructureNotifyMask);
+        publish();
+
+        for (;;) {
+          XEvent event;
+          XNextEvent(dpy, &event);
+          switch (event.type) {
+            case MapNotify:
+            case UnmapNotify:
+            case DestroyNotify:
+            case ReparentNotify:
+            case CirculateNotify:
+              publish();
+              break;
+            default:
+              break;
+          }
+        }
+      }
+    '';
+
+    dontUnpack = true;
+
+    buildInputs = [
+      pkgs.libx11
+      pkgs.xorgproto
+    ];
+
+    buildPhase = ''
+      runHook preBuild
+      $CC -O2 -o ewmh-client-list $src -lX11
+      runHook postBuild
+    '';
+
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 ewmh-client-list $out/bin/ewmh-client-list
+      runHook postInstall
+    '';
+  };
 in
 {
 
@@ -51,6 +178,23 @@ in
   home.file."${helpers.mkConfigPath config "/wallpapers"}" = {
     source = helpers.mkAssetsPath "/wallpapers";
     recursive = true;
+  };
+
+  systemd.user.services.ewmh-client-list = {
+    Unit = {
+      Description = "Publish EWMH _NET_CLIENT_LIST for XWayland clients";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${ewmhClientList}/bin/ewmh-client-list";
+      Restart = "on-failure";
+      # xwayland-satellite may not be listening yet when the session starts.
+      RestartSec = "2s";
+    };
+    Install = {
+      WantedBy = [ "default.target" ];
+    };
   };
 
   programs.niri = {
