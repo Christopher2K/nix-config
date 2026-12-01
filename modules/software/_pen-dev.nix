@@ -1,10 +1,14 @@
 pkgs:
 let
   pname = "pen-dev";
-  version = "1.2.24";
+  version = "1.2.27";
+  # The download URL is unpinned ("latest"), so upstream replaces the file in
+  # place on every release. When the hash goes stale, check the version from
+  # `X-AppImage-Version` in the AppImage's pen.desktop and refresh with:
+  #   nix store prefetch-file --json https://pen.dev/download/Pen-linux-x86_64.AppImage
   src = pkgs.fetchurl {
     url = "https://pen.dev/download/Pen-linux-x86_64.AppImage";
-    hash = "sha256-NQ73bg62hxuFCAu+8/rlfUX6z26sCC4dPbECFjXFEMw=";
+    hash = "sha256-jeXzHuafDQixar7M3WpTiCuRvW4p9b5dCf4IaB7rsNU=";
   };
   appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
 in
