@@ -7,6 +7,7 @@ let
     (import ../../software/_railpack-overlay.nix)
     (import ../../software/_simslim-overlay.nix)
     (import ../../software/_sqlit-overlay.nix { inherit inputs; })
+    (import ../../software/_t3code-overlay.nix)
   ];
 in
 {
@@ -91,9 +92,10 @@ in
           "me@christopher2k.dev,christopherkatoyi@cookunity.com ${lib.removeSuffix "\n" (builtins.readFile (helpers.mkAssetsPath "/git-signing-key.pub"))}\n";
 
         home.packages = [
-          # t3 CLI + desktop app (t3code-desktop); no upstream flake, packaged in
-          # nixpkgs. Installed on every host; the background-service secrets it
-          # needs are set up by the workstation feature.
+          # t3 CLI + desktop app (t3code-desktop). Overlaid to the latest
+          # upstream stable (see software/_t3code-overlay.nix) on every host;
+          # the background-service secrets it needs are set up by the
+          # workstation feature.
           pkgs.t3code
           pkgs.devenv
           pkgs.lazydocker
