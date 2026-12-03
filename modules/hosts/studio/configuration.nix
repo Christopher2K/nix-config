@@ -16,6 +16,14 @@ in
 
     users.users.${username}.home = "/Users/${username}";
 
+    # macOS appended "-2" to the Bonjour name after a name collision. Pin all
+    # three names so the host keeps matching its config.
+    networking = {
+      computerName = "studio";
+      localHostName = "studio";
+      hostName = "studio";
+    };
+
     power.sleep = {
       computer = "never";
       display = 30;

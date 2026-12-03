@@ -16,8 +16,6 @@ in
 
     users.users.${username}.extraGroups = [ "uinput" ];
 
-    services.tailscale.enable = true;
-
     services.openssh = {
       enable = true;
       openFirewall = true;
@@ -26,14 +24,14 @@ in
       };
     };
 
-    # VNC is only reachable over the tailnet, never on the LAN or internet.
+    # VNC on the tailnet; the rule stays inert until a tailscale0 interface
+    # exists again.
     networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 5900 ];
 
-    # T3 Code server: reachable on the LAN for direct pairing.
-    networking.firewall.interfaces.enp9s0.allowedTCPPorts = [ 3773 ];
-  };
-
-  flake.modules.darwin.remote-access = {
-    services.tailscale.enable = true;
+    # T3 Code server and VNC: reachable on the LAN for direct pairing.
+    networking.firewall.interfaces.enp9s0.allowedTCPPorts = [
+      3773
+      5900
+    ];
   };
 }
