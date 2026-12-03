@@ -7,7 +7,12 @@ let
   helpers = config.flake.helpers;
 in
 {
-  flake.modules.darwin.ai = { };
+  # Pine: reactive agent harness with its desktop app, from its own cask tap.
+  flake.modules.darwin.ai = {
+    homebrew.casks = [
+      "pmndre/pine/pmndre-pine"
+    ];
+  };
 
   flake.modules.homeManager.ai = helpers.mkHybrid {
     common =

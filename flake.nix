@@ -30,6 +30,12 @@
       flake = false;
     };
 
+    # Pine ships its own cask tap until homebrew/cask takes it over.
+    homebrew-pine-tap = {
+      url = "github:pmndre/pine";
+      flake = false;
+    };
+
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     import-tree.url = "github:vic/import-tree";
