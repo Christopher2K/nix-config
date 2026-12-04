@@ -29,6 +29,16 @@
         vertical_padding = 6;
       };
 
+      # Google Meet floating window. Helium titles it "Meet - <name>" with no
+      # browser suffix, while real browser windows end in " - Helium". Paneru
+      # uses the Rust regex crate (no lookahead), so the alternation below
+      # rejects titles ending in "Helium".
+      windows.meet-floating = {
+        bundle_id = "net.imput.helium";
+        title = "^Meet - .*([^m]|[^u]m|[^i]um|[^l]ium|[^e]lium|[^H]elium)$";
+        floating = true;
+      };
+
       bindings = {
         # Focus
         window_focus_west = "alt - h";
