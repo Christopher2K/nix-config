@@ -8,9 +8,11 @@ let
 in
 {
   # Pine: reactive agent harness with its desktop app, from its own cask tap.
+  # Unsloth Desktop: local LLM runner with Qwen4 engram/SSD offload support.
   flake.modules.darwin.ai = {
     homebrew.casks = [
       "pmndre/pine/pmndre-pine"
+      "unsloth"
     ];
   };
 

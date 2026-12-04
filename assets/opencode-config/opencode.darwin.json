@@ -3,6 +3,38 @@
   "plugins": [
     "@bandonker/opencode-finish-guard@1.2.1"
   ],
+  "providers": {
+    "local-qwen4": {
+      "name": "Qwen4 Heretic (Studio local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8099/v1"
+      },
+      "models": {
+        "qwen4-her-35b-a3b": {
+          "modelID": "qwen4-her-35b-a3b",
+          "name": "Qwen4 35B A3B Heretic (IQ4_XS, 131k)",
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true
+            },
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
   "mcp": {
     "chrome-devtools": {
       "enabled": true,

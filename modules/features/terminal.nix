@@ -33,6 +33,9 @@ in
 
     helpers.mkHybrid {
       darwin = {
+        # Unsloth's installer places its CLI shim in ~/.local/bin.
+        home.sessionPath = [ "$HOME/.local/bin" ];
+
         home.sessionVariables = {
           # Android
           ANDROID_ROOT = "$HOME/Library/Android";

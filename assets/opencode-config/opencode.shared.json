@@ -39,6 +39,11 @@
       "type": "remote",
       "url": "https://doop.coollab.dev/mcp",
       "enabled": true
+    },
+    "executor": {
+      "type": "remote",
+      "url": "https://executor.coollab.dev/mcp",
+      "enabled": true
     }
   },
   "providers": {
