@@ -12,7 +12,6 @@ in
 
       # system-level configuration
       darwin.ai
-      darwin.ai-router
       darwin.browser
       darwin.coding
       darwin.communication
@@ -36,7 +35,6 @@ in
         home-manager.users.${username} = {
           imports = [
             hm.ai
-            hm.ai-router
             hm.christopher
             hm.cli-tooling
             hm.coding

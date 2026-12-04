@@ -52,6 +52,10 @@ in
           recursive = true;
         };
 
+        home.file.".config/opencode/opencode.jsonc" = lib.mkIf (hostName != "macbook-cookunity") {
+          source = helpers.mkAssetsPath "/opencode-config/opencode.shared.json";
+        };
+
         # Global agent skills (~/.agents/skills). Out-of-store symlink so
         # `npx skills add ... -g` can install into it without a rebuild.
         home.file.".agents/skills".source = config.lib.file.mkOutOfStoreSymlink (
@@ -64,23 +68,17 @@ in
       {
         home.file.".config/opencode/opencode.json".source =
           helpers.mkAssetsPath "/opencode-config/opencode.linux.json";
-
-        # Shared providers/models (e.g. omniroute). opencode deep-merges
-        # opencode.jsonc into opencode.json, so platform-specific config lives
-        # in opencode.json while shared providers live here.
-        home.file.".config/opencode/opencode.jsonc".source =
-          helpers.mkAssetsPath "/opencode-config/opencode.shared.json";
       };
 
     darwin =
-      { ... }:
+      { ... }@args:
       {
-        home.file.".config/opencode/opencode.json".source =
-          helpers.mkAssetsPath "/opencode-config/opencode.darwin.json";
-
-        # See linux block above.
-        home.file.".config/opencode/opencode.jsonc".source =
-          helpers.mkAssetsPath "/opencode-config/opencode.shared.json";
+        home.file.".config/opencode/opencode.json".source = helpers.mkAssetsPath (
+          if (args.hostName or null) == "macbook-cookunity" then
+            "/opencode-config/opencode.cookunity.json"
+          else
+            "/opencode-config/opencode.darwin.json"
+        );
       };
   };
 }

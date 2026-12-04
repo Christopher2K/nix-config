@@ -60,7 +60,7 @@ in
           lib,
           config,
           ...
-        }:
+        }@args:
         {
           home.packages = with pkgs; [
             herdr
@@ -73,7 +73,12 @@ in
           };
 
           home.file."${helpers.mkConfigPath config "/.env.template"}" = {
-            source = helpers.mkAssetsPath "/env.template";
+            source = helpers.mkAssetsPath (
+              if (args.hostName or null) == "macbook-cookunity" then
+                "/env.cookunity.template"
+              else
+                "/env.template"
+            );
             force = true;
           };
 
