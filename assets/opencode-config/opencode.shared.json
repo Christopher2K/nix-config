@@ -102,6 +102,21 @@
             "output": 131072
           }
         },
+        "minimax-m4": {
+          "modelID": "opencode-go/minimax-m4",
+          "name": "MiniMax M4 (OpenCode Go)",
+          "limit": {
+            "context": 200000
+          }
+        },
+        "glm-5.4": {
+          "modelID": "opencode-go/glm-5.4",
+          "name": "GLM 5.4 (OpenCode Go)",
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          }
+        },
         "mimo-v2.6-pro": {
           "modelID": "opencode-go/mimo-v2.6-pro",
           "name": "MiMo V2.6 Pro (OpenCode Go)",
