@@ -161,10 +161,14 @@ in
 
     darwin =
       { pkgs, ... }:
+      let
+        orca-ide = import ../../software/_orca.nix pkgs;
+      in
       {
         home.packages = with pkgs; [
           orbstack
           tableplus
+          orca-ide
         ];
 
         # Version manager for macOS only. On NixOS, toolchains come
@@ -197,6 +201,9 @@ in
 
     linux =
       { pkgs, ... }:
+      let
+        orca-ide = import ../../software/_orca.nix pkgs;
+      in
       {
         home.packages = with pkgs; [
           androidStudioPackages.stable
@@ -208,11 +215,13 @@ in
           bun
           cargo
           clippy
+          gh
           gleam
           go_1_26
           jdk17
           kotlin
           nodejs_24
+          orca-ide
           python312
           ruby_3_4
           rustc
