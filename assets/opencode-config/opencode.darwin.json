@@ -13,9 +13,9 @@
       "models": {
         "qwen4-her-35b-a3b": {
           "modelID": "qwen4-her-35b-a3b",
-          "name": "Qwen4 35B A3B Heretic (IQ4_XS, 131k)",
+          "name": "Qwen4 35B A3B Heretic (IQ4_XS, 384k)",
           "limit": {
-            "context": 131072,
+            "context": 393216,
             "output": 32768
           },
           "capabilities": {
