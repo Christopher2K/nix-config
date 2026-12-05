@@ -43,6 +43,7 @@ in
           inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode
           openbotPackage
           pkgs.paseo
+          pkgs.paseo-desktop
         ]
         ++ lib.optionals (hostName == "macbook-cookunity") [
           pkgs.codex
