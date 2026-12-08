@@ -87,7 +87,7 @@
     proton-cachyos.url = "github:powerofthe69/proton-cachyos-nix";
     proton-cachyos.inputs.nixpkgs.follows = "nixpkgs";
 
-    proton-drive-sync.url = "github:Christopher2K/proton-drive-sync-linux";
+    proton-drive-sync.url = "github:Christopher2K/proton-drive-sync-linux/82775c5ac428507928a91694b588483a328900da";
     proton-drive-sync.inputs.nixpkgs.follows = "nixpkgs";
 
     polyglot.url = "github:Christopher2K/polyglot";

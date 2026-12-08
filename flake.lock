@@ -1204,16 +1204,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1794716452,
-        "narHash": "sha256-IqvCITUT1nu3fWqM6wPoBQjzWEvMuTX4xb+rzlKZgW0=",
+        "lastModified": 1796672948,
+        "narHash": "sha256-9lIguMQLdSIv9V0C+0uWIfjhMzZkq8VGKYOdByaCQao=",
         "owner": "Christopher2K",
         "repo": "proton-drive-sync-linux",
-        "rev": "ea2abba195e87c28eb86315bfef9c3ce716b4d29",
+        "rev": "82775c5ac428507928a91694b588483a328900da",
         "type": "github"
       },
       "original": {
         "owner": "Christopher2K",
         "repo": "proton-drive-sync-linux",
+        "rev": "82775c5ac428507928a91694b588483a328900da",
         "type": "github"
       }
     },
