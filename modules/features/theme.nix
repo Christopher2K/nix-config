@@ -38,6 +38,8 @@ in
 
         stylix = {
           enable = true;
+          # Stylix targets 26.11 while nixpkgs and Home Manager unstable track 27.05.
+          enableReleaseChecks = false;
           autoEnable = false;
           polarity = "dark";
           base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
