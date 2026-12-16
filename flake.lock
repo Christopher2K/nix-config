@@ -1204,17 +1204,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796672948,
+        "lastModified": 1796675140,
         "narHash": "sha256-9lIguMQLdSIv9V0C+0uWIfjhMzZkq8VGKYOdByaCQao=",
         "owner": "Christopher2K",
         "repo": "proton-drive-sync-linux",
-        "rev": "82775c5ac428507928a91694b588483a328900da",
+        "rev": "0e425aa6872a74bcffcf69a57f82a2bd8138a989",
         "type": "github"
       },
       "original": {
         "owner": "Christopher2K",
         "repo": "proton-drive-sync-linux",
-        "rev": "82775c5ac428507928a91694b588483a328900da",
+        "rev": "0e425aa6872a74bcffcf69a57f82a2bd8138a989",
         "type": "github"
       }
     },
@@ -1252,6 +1252,7 @@
         "stylix": "stylix",
         "tree-sitter": "tree-sitter",
         "vicinae": "vicinae",
+        "wl-uinput-proxy": "wl-uinput-proxy",
         "wrapper-modules": "wrapper-modules"
       }
     },
@@ -1560,6 +1561,22 @@
       "original": {
         "owner": "vicinaehq",
         "repo": "vicinae",
+        "type": "github"
+      }
+    },
+    "wl-uinput-proxy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780959751,
+        "narHash": "sha256-coJrAYecrRE25Ao+/NFTwuE6yRLlYCbloJ5WJJq/GJk=",
+        "owner": "pgaskin",
+        "repo": "wl-uinput-proxy",
+        "rev": "c24cdf3bc9d0b3b20f6f3b913999d87c333e40af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pgaskin",
+        "repo": "wl-uinput-proxy",
         "type": "github"
       }
     },

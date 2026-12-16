@@ -213,13 +213,6 @@ in
 
       spawn-at-startup = [
         {
-          command = [
-            "gnome-keyring-daemon"
-            "--start"
-            "--components=secrets,pkcs11"
-          ];
-        }
-        {
           command = [ "niriusd" ];
         }
         {

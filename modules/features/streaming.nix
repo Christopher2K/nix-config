@@ -8,6 +8,8 @@ let
 in
 {
   flake.modules.nixos.streaming = {
+    programs.obs-studio.enableVirtualCamera = true;
+
     # UxPlay uses DNS-SD to advertise the AirPlay receiver.
     services.avahi = {
       enable = true;

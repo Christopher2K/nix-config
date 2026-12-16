@@ -4,9 +4,18 @@ let
 in
 {
   flake.modules.nixos.security =
-    { pkgs, ... }:
+    { lib, ... }:
     {
-      services.gnome.gnome-keyring.enable = true;
+      # nixpkgs' programs.niri enables gnome-keyring via mkDefault; KWallet is
+      # the Secret Service provider here instead.
+      services.gnome.gnome-keyring.enable = lib.mkForce false;
+
+      # Unlock the default "kdewallet" at login through the greeter's PAM
+      # stack. forceRun is required because the session is niri, not Plasma.
+      security.pam.services.dms-greeter.kwallet = {
+        enable = true;
+        forceRun = true;
+      };
     };
 
   flake.modules.darwin.security = {
@@ -32,8 +41,11 @@ in
       };
 
     linux =
-      { pkgs, ... }:
+      { pkgs, lib, ... }:
       {
+        # niri's Home Manager module enables gnome-keyring; KWallet replaces it.
+        services.gnome-keyring.enable = lib.mkForce false;
+
         home.sessionVariables = {
           # Temporary fix for https://github.com/NixOS/nixpkgs/issues/497155
           PROTON_PASS_KEY_PROVIDER = "fs";
@@ -57,21 +69,16 @@ in
           };
         };
 
-        systemd.user.services.gnome-keyring-daemon = {
-          Unit = {
-            Description = "GNOME Keyring daemon";
-            After = [ "graphical-session.target" ];
-            PartOf = [ "graphical-session.target" ];
-          };
-          Service = {
-            ExecStart = "${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --components=secrets,pkcs11";
-            Restart = "on-failure";
-            RestartSec = "1s";
-          };
-          Install = {
-            WantedBy = [ "default.target" ];
-          };
-        };
+        home.packages = [ pkgs.kdePackages.kwallet ];
+
+        # libsecret clients (Chromium, Electron, Proton Pass) look up
+        # org.freedesktop.secrets, which ksecretd does not claim on its own:
+        # it only ships org.kde.secretservicecompat.service.
+        xdg.dataFile."dbus-1/services/org.freedesktop.secrets.service".text = ''
+          [D-BUS Service]
+          Name=org.freedesktop.secrets
+          Exec=${pkgs.kdePackages.kwallet}/bin/ksecretd
+        '';
       };
 
     darwin =

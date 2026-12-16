@@ -15,7 +15,7 @@ in
       nixos.communication
       nixos.design
       nixos.gaming
-      nixos.gnome-apps
+      nixos.kde-apps
       nixos.graphics
       nixos.launcher
       nixos.nix
@@ -31,6 +31,7 @@ in
       nixos.sound
       nixos.rodecaster
       nixos.loupedeck
+      nixos.studioDisplay
 
       inputs.home-manager.nixosModules.home-manager
       {
@@ -48,10 +49,11 @@ in
             hm.coding
             hm.desktop-shell
             hm.gaming
-            hm.gnome-apps
+            hm.kde-apps
             hm.launcher
             hm.limusic
             hm.notes
+            hm.remote-access
             hm.security
             hm.storage
             hm.streaming

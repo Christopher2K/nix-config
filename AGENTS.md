@@ -17,7 +17,7 @@ modules/
   helpers.nix              # Shared utilities (mkAssetsPath, mkHybrid, etc.) and flake-level options
   features/                # Feature modules for cross-hardware capabilities (ai, browser,
                            #   cli-tooling, coding, communication, design, desktop-shell, gaming,
-                           #   gnome-apps, homebrew, launcher, productivity, security, sound,
+                           #   kde-apps, homebrew, launcher, productivity, security, sound,
                            #   splashscreen, storage, streaming, terminal, theme, window-manager, …)
   hardware/                # Hardware-specific modules (graphics, rodecaster)
   software/                # Reusable package and overlay helpers imported by feature/hardware
