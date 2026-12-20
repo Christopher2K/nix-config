@@ -117,6 +117,27 @@
             "output": 128000
           }
         },
+        "muse-glimmer": {
+          "modelID": "studio/glimmer_1_5",
+          "name": "Muse Glimmer 1.5 30B (Studio local)",
+          "limit": {
+            "context": 1048576,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true
+            },
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
         "mimo-v2.6-pro": {
           "modelID": "opencode-go/mimo-v2.6-pro",
           "name": "MiMo V2.6 Pro (OpenCode Go)",
