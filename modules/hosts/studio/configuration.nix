@@ -30,6 +30,9 @@ in
       harddisk = "never";
     };
 
+    # Don't reopen old windows when an app launches after reboot.
+    system.defaults.CustomUserPreferences.NSGlobalDomain.NSQuitAlwaysKeepsWindows.value = false;
+
     system = {
       primaryUser = username;
       # Set Git commit hash for darwin-version.

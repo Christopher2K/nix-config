@@ -1067,13 +1067,13 @@
       "locked": {
         "lastModified": 1797987779,
         "narHash": "sha256-TPB2VL1J7ImRQ+oZ/F82kiu9vj2tamxZymhFwZR1plQ=",
-        "owner": "nightly-labs",
+        "owner": "openbot-hub",
         "repo": "openbot",
         "rev": "cc2ac78ba1cb37642faae584521f71af360b008d",
         "type": "github"
       },
       "original": {
-        "owner": "nightly-labs",
+        "owner": "openbot-hub",
         "repo": "openbot",
         "type": "github"
       }

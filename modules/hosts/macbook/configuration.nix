@@ -91,6 +91,8 @@ in
 
       CustomUserPreferences = {
         NSWindowShouldDragOnGesture.value = true;
+        # Don't reopen old windows when an app launches after reboot.
+        NSGlobalDomain.NSQuitAlwaysKeepsWindows.value = false;
       };
     };
   };

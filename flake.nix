@@ -51,7 +51,7 @@
     # Keep upstream nixpkgs: the fixed-output node_modules hash depends on Bun's version.
     opencode.url = "github:anomalyco/opencode/v2.4.1";
 
-    openbot.url = "github:nightly-labs/openbot";
+    openbot.url = "github:openbot-hub/openbot";
     openbot.inputs.nixpkgs.follows = "nixpkgs";
 
     # Helium browser for NixOS (darwin gets it via homebrew cask).
