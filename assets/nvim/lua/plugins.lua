@@ -32,6 +32,7 @@ function plugins.init()
     "lewis6991/gitsigns.nvim",                                             -- Git signs plugin
 
     "supermaven-inc/supermaven-nvim",                                      -- AI Completion plugin
+    "sudo-tee/opencode.nvim",                                              -- OpenCode frontend
     "neovim/nvim-lspconfig",                                               -- LSP base configurations
     "williamboman/mason.nvim",                                             -- LSP / Tools Installer
     "elixir-tools/elixir-tools.nvim",                                      -- Elixir LSP & Tools
@@ -214,6 +215,8 @@ function plugins.configure()
       TelescopePrompt = true,
     },
   })
+
+  require("opencode").setup({})
   --#endregion
 
   --#region Tools
