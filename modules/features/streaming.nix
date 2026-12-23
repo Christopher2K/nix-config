@@ -8,7 +8,10 @@ let
 in
 {
   flake.modules.nixos.streaming = {
+    imports = [ inputs.open4k.nixosModules.default ];
+
     programs.obs-studio.enableVirtualCamera = true;
+    programs.open4k.enable = true;
 
     # UxPlay uses DNS-SD to advertise the AirPlay receiver.
     services.avahi = {

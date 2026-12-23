@@ -1058,6 +1058,26 @@
         "type": "github"
       }
     },
+    "open4k": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796652471,
+        "narHash": "sha256-UX+lV5j95hUL3tW2D65QXESsx6LoC/KcF8Ab3xtd6yA=",
+        "owner": "emaspa",
+        "repo": "open4k",
+        "rev": "1112d24ab7516d9c9c275bbda8271ddc7c78d3d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emaspa",
+        "repo": "open4k",
+        "type": "github"
+      }
+    },
     "openbot": {
       "inputs": {
         "nixpkgs": [
@@ -1224,6 +1244,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
         "nur": "nur",
+        "open4k": "open4k",
         "openbot": "openbot",
         "opencode": "opencode",
         "paneru": "paneru",

@@ -96,6 +96,9 @@
     pippin.url = "github:jonesy827/pippin";
     pippin.inputs.nixpkgs.follows = "nixpkgs";
 
+    open4k.url = "github:emaspa/open4k";
+    open4k.inputs.nixpkgs.follows = "nixpkgs";
+
     wl-uinput-proxy = {
       url = "github:pgaskin/wl-uinput-proxy";
       flake = false;
