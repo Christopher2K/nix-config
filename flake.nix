@@ -70,11 +70,16 @@
     sqlit.url = "github:maxteabag/sqlit";
     sqlit.inputs.nixpkgs.follows = "nixpkgs";
 
-    dms.url = "github:AvengeMedia/DankMaterialShell/stable";
+    # DMS (DankMaterialShell) was renamed to Dux; module names and the `dms`
+    # binary/CLI are unchanged upstream, only the org moved to duxlabs-dev.
+    dms.url = "github:duxlabs-dev/dux-shell/stable";
     dms.inputs.nixpkgs.follows = "nixpkgs";
-    dms-plugin-registry.url = "github:AvengeMedia/dms-plugin-registry";
-    dgop.url = "github:AvengeMedia/dgop";
-    dgop.inputs.nixpkgs.follows = "nixpkgs";
+    dms-plugin-registry.url = "github:duxlabs-dev/dux-plugin-registry";
+    dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
+    dux-greeter.url = "github:duxlabs-dev/dux-greeter";
+    dux-greeter.inputs.nixpkgs.follows = "nixpkgs";
+    dfiles.url = "github:duxlabs-dev/dux-files";
+    dfiles.inputs.nixpkgs.follows = "nixpkgs";
     matugen.url = "github:/InioX/Matugen";
     matugen.inputs.nixpkgs.follows = "nixpkgs";
 

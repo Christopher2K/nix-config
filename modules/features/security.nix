@@ -4,18 +4,12 @@ let
 in
 {
   flake.modules.nixos.security =
-    { lib, ... }:
+    { ... }:
     {
-      # nixpkgs' programs.niri enables gnome-keyring via mkDefault; KWallet is
-      # the Secret Service provider here instead.
-      services.gnome.gnome-keyring.enable = lib.mkForce false;
-
-      # Unlock the default "kdewallet" at login through the greeter's PAM
-      # stack. forceRun is required because the session is niri, not Plasma.
-      security.pam.services.dms-greeter.kwallet = {
-        enable = true;
-        forceRun = true;
-      };
+      # GNOME Keyring is the Secret Service provider. nixpkgs' programs.niri
+      # enables services.gnome.gnome-keyring (mkDefault) and the gnome-keyring
+      # portal backend; only auto-unlock at the greeter needs to be opted in.
+      security.pam.services.dms-greeter.enableGnomeKeyring = true;
     };
 
   flake.modules.darwin.security = {
@@ -40,16 +34,18 @@ in
           pkgs.bitwarden-cli
           pkgs.proton-pass
           pkgs.proton-pass-cli
-          pkgs.pinentry_mac
           pkgs.rbw
         ];
       };
 
     linux =
-      { pkgs, lib, ... }:
+      { pkgs, ... }:
       {
-        # niri's Home Manager module enables gnome-keyring; KWallet replaces it.
-        services.gnome-keyring.enable = lib.mkForce false;
+        # Secret Service provider; the system module (services.gnome.gnome-keyring)
+        # provides the dbus activation, this runs the user daemon.
+        services.gnome-keyring.enable = true;
+
+        home.packages = [ pkgs.pinentry-gnome3 ];
 
         home.sessionVariables = {
           # Temporary fix for https://github.com/NixOS/nixpkgs/issues/497155
@@ -74,21 +70,15 @@ in
           };
         };
 
-        home.packages = [ pkgs.kdePackages.kwallet ];
-
-        # libsecret clients (Chromium, Electron, Proton Pass) look up
-        # org.freedesktop.secrets, which ksecretd does not claim on its own:
-        # it only ships org.kde.secretservicecompat.service.
-        xdg.dataFile."dbus-1/services/org.freedesktop.secrets.service".text = ''
-          [D-BUS Service]
-          Name=org.freedesktop.secrets
-          Exec=${pkgs.kdePackages.kwallet}/bin/ksecretd
-        '';
       };
 
     darwin =
       { pkgs, config, ... }:
       {
+        home.packages = [
+          pkgs.pinentry_mac
+        ];
+
         # Auto-start the pass-cli SSH agent daemon at GUI login. Must use the
         # `gui` domain: background (user-domain) agents can't read the pass-cli
         # encryption key from the macOS keychain (errSecInteractionNotAllowed

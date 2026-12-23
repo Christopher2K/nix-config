@@ -350,6 +350,15 @@ in
           open-floating = true;
         }
 
+        # Dux Files open/save dialogs (distinct app-id from the file
+        # manager itself, so they float without a Wayland parent).
+        {
+          matches = [
+            { app-id = "^dev\\.duxlabs\\.files\\.chooser$"; }
+          ];
+          open-floating = true;
+        }
+
         # Picture-in-picture. Chromium titles the PiP window "Picture in
         # picture" but leaves its app-id empty, so match the title only.
         {

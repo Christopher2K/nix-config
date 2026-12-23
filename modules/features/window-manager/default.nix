@@ -11,17 +11,21 @@ let
     default = [ "kde" ];
     "org.freedesktop.impl.portal.Access" = [ "gtk" ];
     "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+    # Dux Files serves open/save dialogs (see the gnome-apps module).
+    "org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
     "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
     "org.freedesktop.impl.portal.ScreenShot" = [ "gnome" ];
     "org.freedesktop.impl.portal.RemoteDesktop" = [ "gnome" ];
-    # Flatpak master secrets are stored in KWallet.
-    "org.freedesktop.impl.portal.Secret" = [ "kwallet" ];
+    # Flatpak master secrets go to GNOME Keyring (also the default
+    # Secret backend in nixpkgs' programs.niri).
+    "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
   };
 in
 {
   flake.modules.nixos.window-manager =
     { pkgs, lib, ... }:
     {
+      imports = [ inputs.dux-greeter.nixosModules.default ];
 
       nixpkgs.overlays = [
         inputs.niri.overlays.niri
@@ -32,21 +36,26 @@ in
         config = {
           common = portalConfig;
           # nixpkgs' programs.niri defines `config.niri` with GNOME defaults
-          # and gnome-keyring as the Secret provider, and it takes precedence
-          # over `common` under niri, so it has to be replaced wholesale.
+          # (including gnome-keyring as the Secret provider), and it takes
+          # precedence over `common` under niri, so it has to be replaced
+          # wholesale.
           niri = lib.mkForce portalConfig;
         };
         extraPortals = [
           pkgs.kdePackages.xdg-desktop-portal-kde
-          # Provides the kwallet.portal definition used by the Secret override.
-          pkgs.kdePackages.kwallet
+          # Provides the gnome-keyring.portal definition used by the
+          # Secret override; services.gnome.gnome-keyring adds the same
+          # package itself, kept here for clarity.
+          pkgs.gnome-keyring
           pkgs.xdg-desktop-portal-gtk
           # Required for screencasting under niri (see niri's README).
           pkgs.xdg-desktop-portal-gnome
         ];
       };
 
-      services.displayManager.dux-greeter = {
+      # The greeter moved to its own repo; the option is still
+      # programs.dms-greeter (and the PAM service stays dms-greeter).
+      programs.dms-greeter = {
         enable = true;
         compositor.name = "niri";
         configHome = "/home/${username}";
@@ -55,7 +64,8 @@ in
       programs.niri.enable = true;
 
       # programs.niri installs Nautilus for portal-gnome's file chooser;
-      # Dolphin replaces it (see the kde-apps module).
+      # Dux Files takes over the FileChooser portal instead (see the
+      # gnome-apps module).
       programs.niri.useNautilus = false;
     };
 

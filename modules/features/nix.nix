@@ -14,6 +14,8 @@ let
     "https://stylix.cachix.org"
     "https://vicinae.cachix.org"
     "https://opencode.cachix.org"
+    # Dux Labs (DMS/DUX) prebuilds of dux-qt-runtime.
+    "https://nix-cache.duxlabs.dev"
   ];
 
   trustedPublicKeys = [
@@ -24,6 +26,7 @@ let
     "stylix.cachix.org-1:a7S1pDuApwLyUr8vz7feei3oTV2gtk0E6gXl30SAIAc="
     "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
     "opencode.cachix.org-1:LdhuFTs/xrlYuchvsF+cOBCgCKEJIcesw9ef06GPlXU="
+    "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
   ];
 
   cacheSettings = {

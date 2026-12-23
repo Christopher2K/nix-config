@@ -15,7 +15,7 @@ in
       nixos.communication
       nixos.design
       nixos.gaming
-      nixos.kde-apps
+      nixos.gnome-apps
       nixos.graphics
       nixos.launcher
       nixos.nix
@@ -49,6 +49,7 @@ in
             hm.coding
             hm.desktop-shell
             hm.gaming
+            hm.gnome-apps
             hm.kde-apps
             hm.launcher
             hm.limusic
