@@ -65,6 +65,7 @@ NixConfig/
 │   ├── helpers.nix                  # Global options: username, supported systems, path helpers
 │   ├── features/                    # Feature modules — one file per capability
 │   ├── hardware/                    # Hardware-specific modules (graphics, RODECaster)
+│   ├── models/                      # Local model serving (Splash launchd agents; Studio only)
 │   ├── software/                    # Reusable package/overlay helpers; raw files start with _
 │   ├── hosts/
 │   │   ├── nixstation/              # Primary Linux host (fully configured)
@@ -225,3 +226,42 @@ Note: if Ankama ever changes the auto-updater config key, the build fails loudly
 `updater feed URL not found in app.asar` — adjust the `postExtract` patch in
 `modules/software/_ankama-launcher-overlay.nix` accordingly (the replacement string must stay the
 exact same byte length).
+
+### Local models
+
+Local inference is configured in `modules/models/`, a `flake.modules.darwin.models` module imported
+**only by `studio`** (`modules/hosts/studio/default.nix`). It serves models with
+[Splash](https://github.com/incoai/splash) — an Apple Silicon inference server packaged by the
+`_splash-overlay` in `modules/software/` — and installs the Unsloth Desktop cask. The agent CLIs
+that talk to these models (OpenCode, OpenBot, Codex, Claude Code) live separately in
+`modules/features/ai.nix`.
+
+Layout:
+
+| File | Role |
+|---|---|
+| `modules/models/default.nix` | Entry point: splash overlay, `pkgs.splash`, Unsloth cask, and the `launchd.agents` wiring |
+| `modules/models/_glimmer.nix` | Muse Glimmer 1.5 30B declaration — port 8100, INT4, 1M context, bound to all interfaces with an allowed-host allowlist |
+| `modules/models/_qwen4.nix` | Qwen4 35B A3B Heretic declaration — port 8099, NVFP4 KV, 512K context, currently `enabled = false` |
+| `modules/models/_splash-agent.nix` | Shared `launchd.serviceConfig` builder (env vars, `RunAtLoad`/`KeepAlive`, log paths); each `_*.nix` spec only carries its splash arguments |
+
+Model weights are **not** stored in this repo. Qwen4 weights live at
+`~/Models/Qwen4-Heretic/` (GGUF + mmproj + draft model, referenced by `--model-dir`); Glimmer is
+fetched from Hugging Face (`meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K`) into the Splash
+cache under `~/.local/share/splash` (Hugging Face cache: `~/.cache/huggingface`).
+
+**Maintaining models**
+
+- **Add a model**: create `modules/models/_<name>.nix` returning `enabled`, `logName`, and `args`
+  (splash arguments after `serve`), then register it in the `launchd.agents` set in
+  `modules/models/default.nix`. Add a matching OpenCode provider in
+  `assets/opencode-config/opencode.darwin.json` — port, `--served-model-name`, and context/output
+  limits are duplicated there and must be kept in sync with the spec.
+- **Enable / disable a model**: flip `enabled` in its spec. Only one large local model runs at a
+  time — enabling a second one will contend for memory (the Qwen service is disabled while Glimmer
+  is being evaluated).
+- **Bump Splash**: update `version`, URL, `sourceRoot`, and hash in
+  `modules/software/_splash-overlay.nix` (see its header comment).
+- **Verify**: `nix flake check --all-systems`, then `sudo darwin-rebuild switch --flake .#studio`
+  and confirm the agent in `launchctl list | grep -i splash` (enabled models only) and its log
+  under `~/Library/Logs/<logName>.log`.
