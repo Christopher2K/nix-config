@@ -19,6 +19,8 @@ in
     };
 
   flake.modules.darwin.security = {
+    homebrew.casks = [ "bitwarden" ];
+
     security.pam.services.sudo_local = {
       enable = true;
       reattach = true;
@@ -35,8 +37,11 @@ in
         };
 
         home.packages = [
+          pkgs.bitwarden-cli
           pkgs.proton-pass
           pkgs.proton-pass-cli
+          pkgs.pinentry_mac
+          pkgs.rbw
         ];
       };
 
