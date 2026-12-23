@@ -9,7 +9,6 @@ let
   splashOverlay = import ../software/_splash-overlay.nix;
 in
 {
-  # Pine: reactive agent harness with its desktop app, from its own cask tap.
   # Unsloth Desktop: local LLM runner with Qwen4 engram/SSD offload support.
   flake.modules.darwin.ai =
     {
@@ -31,7 +30,6 @@ in
       environment.systemPackages = lib.optionals isStudio [ pkgs.splash ];
 
       homebrew.casks = [
-        "pmndre/pine/pmndre-pine"
         "unsloth"
       ];
 
@@ -165,8 +163,6 @@ in
         home.packages = [
           inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode
           openbotPackage
-          pkgs.paseo
-          pkgs.paseo-desktop
         ]
         ++ lib.optionals (hostName == "macbook-cookunity") [
           pkgs.codex

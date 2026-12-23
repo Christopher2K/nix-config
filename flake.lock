@@ -594,22 +594,6 @@
         "type": "github"
       }
     },
-    "homebrew-pine-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796252460,
-        "narHash": "sha256-NeEe6Ao6Qq88E8H3YmBPYQjLBrvUf1xnm7E0bACDxVk=",
-        "owner": "pmndre",
-        "repo": "pine",
-        "rev": "dc090d856c5416553bae412b58b59b609b090b83",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pmndre",
-        "repo": "pine",
-        "type": "github"
-      }
-    },
     "homebrew-tinycast-tap": {
       "flake": false,
       "locked": {
@@ -1081,11 +1065,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796490813,
-        "narHash": "sha256-GCSu3teGR4GJR//zQON2o1Ui4dnnURQ1BHFbl9MmWUg=",
+        "lastModified": 1797987779,
+        "narHash": "sha256-TPB2VL1J7ImRQ+oZ/F82kiu9vj2tamxZymhFwZR1plQ=",
         "owner": "nightly-labs",
         "repo": "openbot",
-        "rev": "26640e5dc5476acc685a9a86000db9f10204c005",
+        "rev": "cc2ac78ba1cb37642faae584521f71af360b008d",
         "type": "github"
       },
       "original": {
@@ -1231,7 +1215,6 @@
         "homebrew-barutsrb-tap": "homebrew-barutsrb-tap",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
-        "homebrew-pine-tap": "homebrew-pine-tap",
         "homebrew-tinycast-tap": "homebrew-tinycast-tap",
         "import-tree": "import-tree",
         "matugen": "matugen",

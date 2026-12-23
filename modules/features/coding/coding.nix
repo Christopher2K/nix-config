@@ -108,7 +108,6 @@ in
           pkgs.lazygit
           pkgs.railpack
           pkgs.sqlit
-          pkgs.zed-editor
         ]
         ++ [
           inputs.tree-sitter.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -167,14 +166,10 @@ in
 
     darwin =
       { pkgs, ... }:
-      let
-        orca-ide = import ../../software/_orca.nix pkgs;
-      in
       {
         home.packages = with pkgs; [
           orbstack
           tableplus
-          orca-ide
         ];
 
         # Version manager for macOS only. On NixOS, toolchains come
@@ -207,9 +202,6 @@ in
 
     linux =
       { pkgs, ... }:
-      let
-        orca-ide = import ../../software/_orca.nix pkgs;
-      in
       {
         home.packages = with pkgs; [
           androidStudioPackages.stable
@@ -227,7 +219,6 @@ in
           jdk17
           kotlin
           nodejs_24
-          orca-ide
           python312
           ruby_3_4
           rustc
