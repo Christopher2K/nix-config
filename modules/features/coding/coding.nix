@@ -6,6 +6,7 @@ let
     # inputs.neovim-nightly-overlay.overlays.default
     (import ../../software/_railpack-overlay.nix)
     (import ../../software/_simslim-overlay.nix)
+    (import ../../software/_team-machine-overlay.nix)
     (import ../../software/_sqlit-overlay.nix { inherit inputs; })
     (import ../../software/_t3code-overlay.nix)
   ];
@@ -19,11 +20,16 @@ in
       users.users.${username}.extraGroups = [ "kvm" ];
       environment.systemPackages = [
         pkgs.miktex
+        pkgs.team-machine
       ];
     };
 
   flake.modules.darwin.coding = { pkgs, ... }: {
     nixpkgs.overlays = overlays;
+
+    environment.systemPackages = [
+      pkgs.team-machine
+    ];
 
     homebrew.brews = [
       "xcodegen"

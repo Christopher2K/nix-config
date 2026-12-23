@@ -1081,11 +1081,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795457748,
-        "narHash": "sha256-4agtOrxDtWcLUwLGsFIMLVxGURvWeQ2HcsRZESWx0gE=",
+        "lastModified": 1796490813,
+        "narHash": "sha256-GCSu3teGR4GJR//zQON2o1Ui4dnnURQ1BHFbl9MmWUg=",
         "owner": "nightly-labs",
         "repo": "openbot",
-        "rev": "f40d2e1a54b423c09567991277e3fcc6c054e93f",
+        "rev": "26640e5dc5476acc685a9a86000db9f10204c005",
         "type": "github"
       },
       "original": {
