@@ -164,6 +164,14 @@
             "output": 65536
           }
         },
+        "kimi-k3.2-flash": {
+          "modelID": "opencode-go/kimi-k3.2-flash",
+          "name": "Kimi K3.2 Flash (OpenCode Go)",
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          }
+        },
         "kimi-for-coding": {
           "modelID": "kimi-coding/kimi-for-coding",
           "name": "Kimi for Coding (subscription)",
