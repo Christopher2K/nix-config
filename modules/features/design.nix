@@ -3,12 +3,10 @@
     { pkgs, ... }:
     let
       pen-dev = import ../software/_pen-dev.nix pkgs;
-      openpencil = import ../software/_openpencil.nix pkgs;
     in
     {
       environment.systemPackages = [
         pen-dev
-        openpencil
       ];
     };
 
@@ -33,7 +31,6 @@
       "figma"
       "cleanshot"
       "cap"
-      "openpencil"
     ];
   };
 
