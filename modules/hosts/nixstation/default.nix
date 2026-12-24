@@ -37,8 +37,6 @@ in
       {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
-        # The dfiles systemd service writes ui-settings.json on launch,
-        # which would collide with the settings-managed file.
         home-manager.backupFileExtension = "backup";
         home-manager.users.${username} = {
           imports = [

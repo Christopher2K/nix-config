@@ -44,11 +44,6 @@
     # Relative path under $HOME suitable for use as a `home.file` key.
     mkHomePath = _hmConfig: filename_or_dir: lib.removePrefix "/" filename_or_dir;
 
-    # Build a DUX/DMS custom theme JSON from the Stylix palette. Both Dux Shell
-    # (programs.dank-material-shell.settings.customThemeFile) and Dux Files
-    # (programs.dux-files.settings.customThemeFile) consume the same
-    # { dark, light } shape; dfiles cannot use colorSource = "auto" when
-    # dynamic theming is off, since no dms-colors.json is published.
     mkStylixDmsTheme =
       { lib, config }:
       let
@@ -73,7 +68,6 @@
         name = "Stylix";
         primary = colors.base0D;
         primaryText = colors.base00;
-        # Dark shade of the accent so `primary` text stays readable on it
         primaryContainer = darken colors.base0D 0.6;
         secondary = colors.base0E;
         surface = colors.base01;

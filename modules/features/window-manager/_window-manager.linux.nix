@@ -350,8 +350,6 @@ in
           open-floating = true;
         }
 
-        # Dux Files open/save dialogs (distinct app-id from the file
-        # manager itself, so they float without a Wayland parent).
         {
           matches = [
             { app-id = "^dev\\.duxlabs\\.files\\.chooser$"; }

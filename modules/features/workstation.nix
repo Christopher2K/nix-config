@@ -30,7 +30,7 @@ in
         targetFile="$HOME/.t3/service.env"
 
         if [ ! -f "$cacheFile" ]; then
-          echo "t3code: $cacheFile missing; run secure-env-refresh, re-switch, then 't3 service restart'"
+          echo "t3code: $cacheFile missing; run secure-env-refresh.sh --force, re-switch, then 't3 service restart'"
         else
           newFile=$(${pkgs.coreutils}/bin/mktemp)
           ${lib.concatMapStringsSep "\n" (key: ''

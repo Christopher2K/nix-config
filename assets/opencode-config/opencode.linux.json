@@ -1,39 +1,23 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "chrome-devtools": {
-      "enabled": true,
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--executable-path=/etc/profiles/per-user/christopher/bin/helium"
-      ]
-    },
-    "github": {
-      "enabled": true,
-      "oauth": false,
-      "type": "remote",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "headers": {
-        "Authorization": "Bearer {env:GITHUB_TOKEN}"
-      }
-    },
-    "pencil": {
-      "type": "local",
-      "command": [
-        "pen-dev-mcp",
-        "--app",
-        "desktop"
-      ],
-      "enabled": true
-    },
-    "coolify": {
-      "type": "remote",
-      "url": "https://hosting.coolsrv.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer {env:COOLIFY_MANAGEMENT_KEY}"
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--executable-path=/etc/profiles/per-user/christopher/bin/helium"
+        ]
+      },
+      "pencil": {
+        "type": "local",
+        "command": [
+          "pen-dev-mcp",
+          "--app",
+          "desktop"
+        ]
       }
     }
   }

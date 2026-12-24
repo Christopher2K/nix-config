@@ -18,7 +18,6 @@ in
       ...
     }:
     let
-      # Shared with Dux Files via helpers.mkStylixDmsTheme (gnome-apps module).
       theme = helpers.mkStylixDmsTheme { inherit lib config; };
     in
     {

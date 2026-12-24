@@ -18,12 +18,6 @@
         openFirewall = true;
       };
 
-      # avahi-daemon drops privileges before unlinking a stale pid file,
-      # so a crash leaves /run/avahi-daemon/pid behind and every restart
-      # fails with "Failed to create PID file". The unit has no PIDFile,
-      # and ProtectSystem=strict makes /run read-only for ExecStartPre,
-      # so clean up from a separate root oneshot instead (no-op while a
-      # live daemon owns the file).
       systemd.services.avahi-daemon-clean-stale-pid = {
         description = "Remove stale avahi-daemon pid file";
         serviceConfig = {
@@ -33,7 +27,6 @@
         };
       };
 
-      # Pull the cleanup in before every daemon (re)start.
       systemd.services.avahi-daemon = {
         requires = [ "avahi-daemon-clean-stale-pid.service" ];
         after = [ "avahi-daemon-clean-stale-pid.service" ];

@@ -98,8 +98,6 @@ in
 
             DEV = "$HOME/Developer";
 
-            # SSH_AUTH_SOCK is set by the security module (rbw agent).
-
             SHELL_SESSIONS_DISABLE = 1;
 
             # Erlang
@@ -191,8 +189,8 @@ in
                   if [ -f "$CACHE_FILE" ]; then
                     source "$CACHE_FILE"
                   else
-                    echo "⚠️  No cached environment variables found. Running: ~/Scripts/secure-env-refresh"
-                    ~/Scripts/secure-env-refresh.sh
+                    echo "⚠️  No cached environment variables found. Running: ~/Scripts/secure-env-refresh.sh"
+                    ~/Scripts/secure-env-refresh.sh --force
                     source "$CACHE_FILE"
                   fi
                 '';

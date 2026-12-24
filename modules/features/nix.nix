@@ -14,7 +14,6 @@ let
     "https://stylix.cachix.org"
     "https://vicinae.cachix.org"
     "https://opencode.cachix.org"
-    # Dux Labs (DMS/DUX) prebuilds of dux-qt-runtime.
     "https://nix-cache.duxlabs.dev"
   ];
 

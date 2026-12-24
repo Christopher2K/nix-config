@@ -63,10 +63,6 @@ in
           force = true;
         };
 
-        # SSH commit signing: the private key lives in Bitwarden, served by
-        # rbw's built-in SSH agent (SSH_AUTH_SOCK, see the security module).
-        # The public key is committed in the repo so git can pass it to
-        # ssh-keygen (-f). Signing needs the rbw agent unlocked.
         home.file."${helpers.mkHomePath config "/.ssh/git_signing_key.pub"}" = {
           source = helpers.mkAssetsPath "/git-signing-key.pub";
           force = true;
@@ -119,10 +115,6 @@ in
             pull.rebase = true;
             init.defaultBranch = "main";
             rerere.enabled = true;
-            # Sign commits with the "Github Christopher2K Key" in Bitwarden
-            # (via rbw's SSH agent; public key installed above). Repos under
-            # */cookunity/* override the identity via the included gitconfig;
-            # signing still applies unless disabled there.
             commit.gpgsign = true;
             gpg.format = "ssh";
             gpg.ssh.allowedsignersfile = "${config.home.homeDirectory}/.ssh/allowed_signers";

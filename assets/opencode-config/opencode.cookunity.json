@@ -1,45 +1,41 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "chrome-devtools": {
-      "enabled": true,
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--executable-path=/Applications/Helium.app/Contents/MacOS/Helium"
-      ]
-    },
-    "linear": {
-      "enabled": true,
-      "type": "remote",
-      "url": "https://mcp.linear.app/mcp"
-    },
-    "agent-device": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "agent-device@latest",
-        "mcp"
-      ],
-      "enabled": true
-    },
-    "notion": {
-      "enabled": true,
-      "type": "remote",
-      "url": "https://mcp.notion.com/mcp"
-    },
-    "figma": {
-      "enabled": true,
-      "type": "remote",
-      "url": "https://mcp.figma.com/mcp"
-    },
-    "expo": {
-      "enabled": true,
-      "type": "remote",
-      "url": "https://mcp.expo.dev/mcp"
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--executable-path=/Applications/Helium.app/Contents/MacOS/Helium"
+        ]
+      },
+      "linear": {
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp"
+      },
+      "agent-device": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "agent-device@latest",
+          "mcp"
+        ]
+      },
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp"
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
+      },
+      "expo": {
+        "type": "remote",
+        "url": "https://mcp.expo.dev/mcp"
+      }
     }
   }
 }

@@ -6,9 +6,6 @@ in
   flake.modules.nixos.security =
     { ... }:
     {
-      # GNOME Keyring is the Secret Service provider. nixpkgs' programs.niri
-      # enables services.gnome.gnome-keyring (mkDefault) and the gnome-keyring
-      # portal backend; only auto-unlock at the greeter needs to be opted in.
       security.pam.services.dms-greeter.enableGnomeKeyring = true;
     };
 
@@ -35,8 +32,6 @@ in
     linux =
       { pkgs, ... }:
       {
-        # Secret Service provider; the system module (services.gnome.gnome-keyring)
-        # provides the dbus activation, this runs the user daemon.
         services.gnome-keyring.enable = true;
 
         home.packages = [
@@ -44,7 +39,6 @@ in
           pkgs.bitwarden-desktop
         ];
 
-        # rbw's built-in SSH agent (starts on first `rbw unlock`).
         home.sessionVariables.SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
       };
 
@@ -53,7 +47,6 @@ in
       {
         home.packages = [ pkgs.pinentry_mac ];
 
-        # rbw's built-in SSH agent (starts on first `rbw unlock`).
         home.sessionVariables.SSH_AUTH_SOCK = "$(getconf DARWIN_USER_TEMP_DIR)/rbw-$(id -u)/ssh-agent-socket";
       };
   };
