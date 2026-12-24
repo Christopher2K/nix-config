@@ -98,7 +98,7 @@ in
 
             DEV = "$HOME/Developer";
 
-            SSH_AUTH_SOCK = "$HOME/.ssh/proton-pass-agent.sock";
+            # SSH_AUTH_SOCK is set by the security module (rbw agent).
 
             SHELL_SESSIONS_DISABLE = 1;
 

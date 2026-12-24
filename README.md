@@ -96,7 +96,7 @@ NixConfig/
 | `helpers.mkConfigPath` / `mkHomePath` | All `~/.config/` and `~/` paths go through helpers; no raw string paths scattered around |
 | `helpers.mkHybrid` | Wraps a Home Manager module to conditionally apply config per platform (Linux vs. macOS) |
 | `mkOutOfStoreSymlink` for `assets/nvim/` | Neovim config edits take effect immediately without a rebuild |
-| Proton Pass secret pipeline | `env.template` + `secure-env-refresh.sh` + systemd service — secrets never touch the Nix store |
+| Secret pipeline | `env.template` + `secure-env-refresh.sh` — secrets render to a local cache, never into the Nix store (rbw wiring pending) |
 
 ---
 

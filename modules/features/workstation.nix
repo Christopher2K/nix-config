@@ -7,8 +7,8 @@
 #
 # The service reads KEY=VALUE entries from ~/.t3/service.env (see
 # docs/user/background-service.md upstream). We mirror the subset of keys that
-# T3-spawned agents need (MCP auth tokens, etc.) from the pass-cli rendered
-# env cache (~/.cache/env/.env.cache) on every activation, so secrets never
+# T3-spawned agents need (MCP auth tokens, etc.) from the rendered env
+# cache (~/.cache/env/.env.cache) on every activation, so secrets never
 # enter the Nix store. PATH is intentionally not mirrored: the service
 # launcher builds its own PATH and ignores it anyway.
 {

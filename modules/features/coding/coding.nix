@@ -63,32 +63,13 @@ in
           force = true;
         };
 
-        # SSH commit signing via the Proton Pass SSH agent: the private key
-        # lives in Proton Pass (synced across hosts). git shells out to the
-        # `proton-pass-sign` wrapper below (gpg.ssh.program), which points
-        # SSH_AUTH_SOCK at the agent socket and execs ssh-keygen. The public
-        # key is committed in the repo so git can pass it to ssh-keygen (-f).
+        # SSH commit signing: the private key lives in Bitwarden, served by
+        # rbw's built-in SSH agent (SSH_AUTH_SOCK, see the security module).
+        # The public key is committed in the repo so git can pass it to
+        # ssh-keygen (-f). Signing needs the rbw agent unlocked.
         home.file."${helpers.mkHomePath config "/.ssh/git_signing_key.pub"}" = {
           source = helpers.mkAssetsPath "/git-signing-key.pub";
           force = true;
-        };
-
-        home.file."${helpers.mkHomePath config "/.ssh/proton-pass-sign"}" = {
-          executable = true;
-          text = ''
-            #!/bin/sh
-            # Git SSH signing helper (gpg.ssh.program): sign with the key
-            # stored in Proton Pass instead of an on-disk private key.
-            export SSH_AUTH_SOCK="$HOME/.ssh/proton-pass-agent.sock"
-
-            if [ ! -S "$SSH_AUTH_SOCK" ]; then
-              echo "proton-pass-sign: Proton Pass agent socket not found at $SSH_AUTH_SOCK" >&2
-              echo "Start Proton Pass (SSH agent enabled) to sign commits." >&2
-              exit 1
-            fi
-
-            exec ssh-keygen "$@"
-          '';
         };
 
         # allowed_signers for `git log --show-signature` / `git verify-commit`
@@ -138,13 +119,12 @@ in
             pull.rebase = true;
             init.defaultBranch = "main";
             rerere.enabled = true;
-            # Sign commits with the "Github Christopher2K Key" stored in the
-            # Proton Pass SSH agent (wrapper + public key installed above).
-            # Repos under */cookunity/* override the identity via the included
-            # gitconfig; signing still applies unless disabled there.
+            # Sign commits with the "Github Christopher2K Key" in Bitwarden
+            # (via rbw's SSH agent; public key installed above). Repos under
+            # */cookunity/* override the identity via the included gitconfig;
+            # signing still applies unless disabled there.
             commit.gpgsign = true;
             gpg.format = "ssh";
-            gpg.ssh.program = "${config.home.homeDirectory}/.ssh/proton-pass-sign";
             gpg.ssh.allowedsignersfile = "${config.home.homeDirectory}/.ssh/allowed_signers";
             user.signingkey = "${config.home.homeDirectory}/.ssh/git_signing_key.pub";
           };

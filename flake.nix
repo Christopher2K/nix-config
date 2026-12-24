@@ -80,6 +80,8 @@
     dux-greeter.inputs.nixpkgs.follows = "nixpkgs";
     dfiles.url = "github:duxlabs-dev/dux-files";
     dfiles.inputs.nixpkgs.follows = "nixpkgs";
+    dedit.url = "github:duxlabs-dev/dux-edit";
+    dedit.inputs.nixpkgs.follows = "nixpkgs";
     matugen.url = "github:/InioX/Matugen";
     matugen.inputs.nixpkgs.follows = "nixpkgs";
 

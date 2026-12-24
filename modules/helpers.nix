@@ -44,6 +44,54 @@
     # Relative path under $HOME suitable for use as a `home.file` key.
     mkHomePath = _hmConfig: filename_or_dir: lib.removePrefix "/" filename_or_dir;
 
+    # Build a DUX/DMS custom theme JSON from the Stylix palette. Both Dux Shell
+    # (programs.dank-material-shell.settings.customThemeFile) and Dux Files
+    # (programs.dux-files.settings.customThemeFile) consume the same
+    # { dark, light } shape; dfiles cannot use colorSource = "auto" when
+    # dynamic theming is off, since no dms-colors.json is published.
+    mkStylixDmsTheme =
+      { lib, config }:
+      let
+        colors = config.lib.stylix.colors.withHashtag;
+        darken =
+          hex: amount:
+          let
+            h = builtins.substring 1 6 hex;
+            channel = i: (builtins.fromTOML ("v = 0x" + builtins.substring (i * 2) 2 h)).v;
+            digits = "0123456789abcdef";
+            toHex2 = n: builtins.substring (n / 16) 1 digits + builtins.substring (lib.mod n 16) 1 digits;
+            scale = v: builtins.floor (v * (1 - amount));
+          in
+          "#"
+          + lib.concatMapStrings (v: toHex2 (scale v)) [
+            (channel 0)
+            (channel 1)
+            (channel 2)
+          ];
+      in
+      {
+        name = "Stylix";
+        primary = colors.base0D;
+        primaryText = colors.base00;
+        # Dark shade of the accent so `primary` text stays readable on it
+        primaryContainer = darken colors.base0D 0.6;
+        secondary = colors.base0E;
+        surface = colors.base01;
+        surfaceText = colors.base05;
+        surfaceVariant = colors.base02;
+        surfaceVariantText = colors.base04;
+        surfaceTint = colors.base0D;
+        background = colors.base00;
+        backgroundText = colors.base05;
+        outline = colors.base03;
+        surfaceContainer = colors.base01;
+        surfaceContainerHigh = colors.base02;
+        surfaceContainerHighest = colors.base03;
+        error = colors.base08;
+        warning = colors.base0A;
+        info = colors.base0C;
+      };
+
     # Create a hybrid Home Manager module that applies platform-specific config.
     # Usage:
     #   flake.modules.homeManager.foo = helpers.mkHybrid {
