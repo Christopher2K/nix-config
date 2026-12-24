@@ -10,14 +10,6 @@
           "chrome-devtools-mcp@latest",
           "--executable-path=/etc/profiles/per-user/christopher/bin/helium"
         ]
-      },
-      "pencil": {
-        "type": "local",
-        "command": [
-          "pen-dev-mcp",
-          "--app",
-          "desktop"
-        ]
       }
     }
   }

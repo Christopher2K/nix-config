@@ -13,7 +13,6 @@ in
       nixos."3d-design"
       nixos.coding
       nixos.communication
-      nixos.design
       nixos.gaming
       nixos.gnome-apps
       nixos.graphics

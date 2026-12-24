@@ -1,15 +1,4 @@
 {
-  flake.modules.nixos.design =
-    { pkgs, ... }:
-    let
-      pen-dev = import ../software/_pen-dev.nix pkgs;
-    in
-    {
-      environment.systemPackages = [
-        pen-dev
-      ];
-    };
-
   flake.modules.nixos."3d-design" =
     {
       pkgs,
