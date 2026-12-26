@@ -57,16 +57,16 @@ in
           force = true;
         };
 
-        home.file."${helpers.mkHomePath config "/.ssh/git_signing_key.pub"}" = {
-          source = helpers.mkAssetsPath "/git-signing-key.pub";
+        home.file."${helpers.mkConfigPath config "/git/git_signing_key.pub"}" = {
+          source = helpers.mkAssetsPath "/git/git-signing-key.pub";
           force = true;
         };
 
         # allowed_signers for `git log --show-signature` / `git verify-commit`
         # (GitHub verification uses the key registered on the account instead).
         # The second principal covers the work identity used in */cookunity/* repos.
-        home.file."${helpers.mkHomePath config "/.ssh/allowed_signers"}".text =
-          "me@christopher2k.dev,christopherkatoyi@cookunity.com ${lib.removeSuffix "\n" (builtins.readFile (helpers.mkAssetsPath "/git-signing-key.pub"))}\n";
+        home.file."${helpers.mkConfigPath config "/git/allowed_signers"}".text =
+          "me@christopher2k.dev,christopherkatoyi@cookunity.com ${lib.removeSuffix "\n" (builtins.readFile (helpers.mkAssetsPath "/git/git-signing-key.pub"))}\n";
 
         home.packages = [
           # t3 CLI + desktop app (t3code-desktop). Overlaid to the latest
@@ -111,8 +111,8 @@ in
             rerere.enabled = true;
             commit.gpgsign = true;
             gpg.format = "ssh";
-            gpg.ssh.allowedsignersfile = "${config.home.homeDirectory}/.ssh/allowed_signers";
-            user.signingkey = "${config.home.homeDirectory}/.ssh/git_signing_key.pub";
+            gpg.ssh.allowedsignersfile = "${config.home.homeDirectory}/.config/git/allowed_signers";
+            user.signingkey = "${config.home.homeDirectory}/.config/git/git_signing_key.pub";
           };
 
           includes = [
