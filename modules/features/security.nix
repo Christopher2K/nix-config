@@ -47,7 +47,8 @@ in
       {
         home.packages = [ pkgs.pinentry_mac ];
 
-        home.sessionVariables.SSH_AUTH_SOCK = "$(getconf DARWIN_USER_TEMP_DIR)/rbw-$(id -u)/ssh-agent-socket";
+        # rbw binds to $TMPDIR/rbw-<uid>/ssh-agent-socket; TMPDIR is set to $HOME/.tmp.
+        home.sessionVariables.SSH_AUTH_SOCK = "$HOME/.tmp/rbw-$(id -u)/ssh-agent-socket";
       };
   };
 }
