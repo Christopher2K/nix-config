@@ -1,13 +1,13 @@
-# Muse Glimmer 1.5 30B — Meta's INT4 GGUF served by Splash with DFlash2,
-# images, video, and its full 1M context. Keep it on its own endpoint so
-# either model can be selected in OpenCode.
+# Muse Glimmer 1.5 30B Abliterated — Nu0p's INT4 GGUF served by Splash with
+# DFlash2, images, video, and a 651K context within the 26G memory budget. Keep
+# the endpoint stable for OpenCode and OmniRoute.
 { ... }:
 {
   enabled = true;
   logName = "muse-glimmer";
   args = [
     "--model"
-    "meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K"
+    "Nu0p/Muse-Glimmer-1.5-30B-Abliterated-GGUF:INT4-Q4_K"
     "--port"
     "8100"
     "--host"
@@ -22,7 +22,7 @@
     "--max-memory"
     "26G"
     "--max-context"
-    "1048576"
+    "651153"
     "--kv-format"
     "int8"
     "--activations"

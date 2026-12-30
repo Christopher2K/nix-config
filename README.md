@@ -241,13 +241,14 @@ Layout:
 | File | Role |
 |---|---|
 | `modules/models/default.nix` | Entry point: splash overlay, `pkgs.splash`, Unsloth cask, and the `launchd.agents` wiring |
-| `modules/models/_glimmer.nix` | Muse Glimmer 1.5 30B declaration — port 8100, INT4, 1M context, bound to all interfaces with an allowed-host allowlist |
+| `modules/models/_glimmer.nix` | Muse Glimmer 1.5 30B Abliterated declaration — port 8100, INT4, 651K context, bound to all interfaces with an allowed-host allowlist |
 | `modules/models/_qwen4.nix` | Qwen4 35B A3B Heretic declaration — port 8099, NVFP4 KV, 512K context, currently `enabled = false` |
 | `modules/models/_splash-agent.nix` | Shared `launchd.serviceConfig` builder (env vars, `RunAtLoad`/`KeepAlive`, log paths); each `_*.nix` spec only carries its splash arguments |
 
-Model weights are **not** stored in this repo. Qwen4 weights live at
-`~/Models/Qwen4-Heretic/` (GGUF + mmproj + draft model, referenced by `--model-dir`); Glimmer is
-fetched from Hugging Face (`meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K`) into the Splash
+Model weights are **not** stored in this repo. Qwen4 is disabled and its weights are not currently
+installed; its configuration expects `~/Models/Qwen4-Heretic/` (GGUF + mmproj + draft model) when
+re-enabled. Glimmer is fetched from Hugging Face
+(`Nu0p/Muse-Glimmer-1.5-30B-Abliterated-GGUF:INT4-Q4_K`) into the Splash
 cache under `~/.local/share/splash` (Hugging Face cache: `~/.cache/huggingface`).
 
 **Maintaining models**

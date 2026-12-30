@@ -86,9 +86,9 @@
         },
         "muse-glimmer": {
           "modelID": "studio/glimmer_1_5",
-          "name": "Muse Glimmer 1.5 30B (Studio local)",
+          "name": "Muse Glimmer 1.5 30B Abliterated (Studio local)",
           "limit": {
-            "context": 1048576,
+            "context": 651153,
             "output": 16384
           },
           "capabilities": {

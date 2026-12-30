@@ -9,13 +9,13 @@ final: prev: {
       fetchurl,
     }:
     let
-      version = "1.9.0";
+      version = "1.9.2";
       system = stdenvNoCC.hostPlatform.system;
       target =
         {
           "aarch64-darwin" = {
             archive = "splash-${version}-arm64-macos26";
-            hash = "sha256-lqQRI7RhjpAj2+qDYKQHIAiEvkuZ8WwYZSNEo5Wov+M=";
+            hash = "sha256-H9lvXk1bITk1VE9+Qq7+Mr0kvlfAzBp4ApJjjlMrQZw=";
           };
         }
         .${system} or (throw "splash: unsupported system ${system}");
