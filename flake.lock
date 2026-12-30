@@ -1369,27 +1369,6 @@
         "type": "github"
       }
     },
-    "proton-drive-sync": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796675140,
-        "narHash": "sha256-9lIguMQLdSIv9V0C+0uWIfjhMzZkq8VGKYOdByaCQao=",
-        "owner": "Christopher2K",
-        "repo": "proton-drive-sync-linux",
-        "rev": "0e425aa6872a74bcffcf69a57f82a2bd8138a989",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Christopher2K",
-        "repo": "proton-drive-sync-linux",
-        "rev": "0e425aa6872a74bcffcf69a57f82a2bd8138a989",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "dedit": "dedit",
@@ -1421,7 +1400,6 @@
         "pippin": "pippin",
         "polyglot": "polyglot",
         "proton-cachyos": "proton-cachyos",
-        "proton-drive-sync": "proton-drive-sync",
         "sqlit": "sqlit",
         "stylix": "stylix",
         "tree-sitter": "tree-sitter",

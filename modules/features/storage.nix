@@ -11,16 +11,13 @@ in
     linux =
       { pkgs, ... }:
       {
-        home.packages = [
-          inputs.proton-drive-sync.packages.${pkgs.system}.proton-drive-sync
-        ];
+        home.packages = [ ];
       };
   };
 
   flake.modules.darwin.storage = {
     homebrew.casks = [
       "cyberduck"
-      "proton-drive"
       "transmission"
     ];
   };
