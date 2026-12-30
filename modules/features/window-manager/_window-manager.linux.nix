@@ -421,7 +421,7 @@ in
         };
         "Shift+Mod+S" = {
           allow-when-locked = false;
-          action.spawn-sh = "dms screenshot";
+          action.spawn-sh = "dms screenshot draw";
 
         };
 
