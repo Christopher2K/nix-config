@@ -21,6 +21,13 @@ in
         openbotPackage =
           if pkgs.stdenv.hostPlatform.isLinux then
             openbot.overrideAttrs (old: {
+              # Keep OpenBot's generated launcher on the FHS wrapper instead of
+              # the raw AppImage binary, which cannot find its shared libraries.
+              extraPreBwrapCmds = ''
+                ${old.extraPreBwrapCmds or ""}
+                export APPIMAGE=openbot
+              '';
+
               # OpenBot 0.77.0 removed --no-sandbox from its desktop entry.
               extraInstallCommands =
                 lib.replaceString "Exec=AppRun --no-sandbox %U" "Exec=AppRun %U"
@@ -89,6 +96,25 @@ in
       {
         home.file.".config/opencode/opencode.json".source =
           helpers.mkAssetsPath "/opencode-config/opencode.linux.json";
+
+        # OpenBot creates this entry with a direct AppImage binary path, which
+        # bypasses the FHS wrapper and fails to load its shared libraries.
+        home.file.".local/share/applications/openbot.desktop" = {
+          force = true;
+          text = ''
+            [Desktop Entry]
+            Type=Application
+            Name=OpenBot
+            Comment=A local-first multi-agent desktop workspace.
+            Exec=openbot %U
+            Icon=openbot
+            Terminal=false
+            StartupNotify=true
+            Categories=Development;
+            StartupWMClass=openbot
+            MimeType=x-scheme-handler/openbot;
+          '';
+        };
       };
 
     darwin =
