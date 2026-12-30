@@ -19,7 +19,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://omniroute.coollab.dev/v1",
-        "apiKey": "{env:OMNIROUTE_MANAGEMENT_KEY}"
+        "apiKey": "{file:~/.config/opencode/secrets/omniroute-management-key}"
       },
       "models": {
         "deepseek-v4.1-flash": {

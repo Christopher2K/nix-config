@@ -49,6 +49,34 @@ in
           source = helpers.mkAssetsPath "/opencode-config/opencode.shared.json";
         };
 
+        # GUI apps do not inherit the shell's secret cache. Materialize the
+        # OmniRoute key for OpenCode's file substitution without using the store.
+        home.activation.openCodeProviderSecrets = lib.mkIf (hostName != "macbook-cookunity") (
+          lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            cacheFile="$HOME/.cache/env/.env.cache"
+            secretDir="$HOME/.config/opencode/secrets"
+            secretFile="$secretDir/omniroute-management-key"
+
+            if [ -f "$cacheFile" ]; then
+              (
+                source "$cacheFile"
+                if [ -n "''${OMNIROUTE_MANAGEMENT_KEY:-}" ]; then
+                  newFile=$(${pkgs.coreutils}/bin/mktemp)
+                  ${pkgs.coreutils}/bin/printf '%s' "$OMNIROUTE_MANAGEMENT_KEY" > "$newFile"
+                  if [ ! -f "$secretFile" ] || ! ${pkgs.diffutils}/bin/cmp -s "$newFile" "$secretFile"; then
+                    ${pkgs.coreutils}/bin/mkdir -p "$secretDir"
+                    ${pkgs.coreutils}/bin/chmod 700 "$secretDir"
+                    ${pkgs.coreutils}/bin/install -m 600 "$newFile" "$secretFile"
+                  fi
+                  ${pkgs.coreutils}/bin/rm -f "$newFile"
+                fi
+              )
+            else
+              echo "opencode: $cacheFile missing; run secure-env-refresh.sh --force, then re-switch"
+            fi
+          ''
+        );
+
         # Global agent skills (~/.agents/skills). Out-of-store symlink so
         # `npx skills add ... -g` can install into it without a rebuild.
         home.file.".agents/skills".source = config.lib.file.mkOutOfStoreSymlink (
