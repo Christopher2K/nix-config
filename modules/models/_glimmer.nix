@@ -1,6 +1,7 @@
 # Muse Glimmer 1.5 30B Abliterated — Nu0p's INT4 GGUF served by Splash with
 # DFlash2, images, video, and a 651K context within the 26G memory budget. Keep
-# the endpoint stable for OpenCode and OmniRoute.
+# the endpoint stable for OpenCode and OmniRoute. Default reasoning to medium
+# when a request leaves effort unset (xhigh burns tokens on trivial prompts).
 { ... }:
 {
   enabled = true;
@@ -33,5 +34,7 @@
     "off"
     "--served-model-name"
     "glimmer_1_5"
+    "--default-reasoning-effort"
+    "medium"
   ];
 }

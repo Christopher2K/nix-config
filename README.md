@@ -241,7 +241,7 @@ Layout:
 | File | Role |
 |---|---|
 | `modules/models/default.nix` | Entry point: splash overlay, `pkgs.splash`, Unsloth cask, and the `launchd.agents` wiring |
-| `modules/models/_glimmer.nix` | Muse Glimmer 1.5 30B Abliterated declaration — port 8100, INT4, 651K context, bound to all interfaces with an allowed-host allowlist |
+| `modules/models/_glimmer.nix` | Muse Glimmer 1.5 30B Abliterated declaration — port 8100, INT4, 651K context, default reasoning effort `medium`, bound to all interfaces with an allowed-host allowlist |
 | `modules/models/_qwen4.nix` | Qwen4 35B A3B Heretic declaration — port 8099, NVFP4 KV, 512K context, currently `enabled = false` |
 | `modules/models/_splash-agent.nix` | Shared `launchd.serviceConfig` builder (env vars, `RunAtLoad`/`KeepAlive`, log paths); each `_*.nix` spec only carries its splash arguments |
 
