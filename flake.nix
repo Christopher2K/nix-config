@@ -76,7 +76,7 @@
     dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
     dux-greeter.url = "github:duxlabs-dev/dux-greeter";
     dux-greeter.inputs.nixpkgs.follows = "nixpkgs";
-    dfiles.url = "github:duxlabs-dev/dux-files";
+    dfiles.url = "github:duxlabs-dev/dux-files/v2.2.2";
     dfiles.inputs.nixpkgs.follows = "nixpkgs";
     dedit.url = "github:duxlabs-dev/dux-edit";
     dedit.inputs.nixpkgs.follows = "nixpkgs";
