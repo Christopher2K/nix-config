@@ -10,6 +10,11 @@
           "agent-device@latest",
           "mcp"
         ]
+      },
+      "executor": {
+        "type": "remote",
+        "url": "https://executor.coollab.dev/mcp",
+        "enabled": true
       }
     }
   },

@@ -35,6 +35,11 @@
       "expo": {
         "type": "remote",
         "url": "https://mcp.expo.dev/mcp"
+      },
+      "executor": {
+        "type": "remote",
+        "url": "https://executor.coollab.dev/mcp",
+        "enabled": true
       }
     }
   }
