@@ -18,14 +18,16 @@ in
       let
         hostName = args.hostName or null;
         openbot = inputs.openbot.packages.${pkgs.stdenv.hostPlatform.system}.openbot;
+        openbotExecutable = "${config.home.profileDirectory}/bin/openbot";
         openbotPackage =
           if pkgs.stdenv.hostPlatform.isLinux then
             openbot.overrideAttrs (old: {
               # Keep OpenBot's generated launcher on the FHS wrapper instead of
-              # the raw AppImage binary, which cannot find its shared libraries.
+              # the raw AppImage binary. Use an absolute path because its XWayland
+              # restart cannot resolve a bare command from inside the FHS env.
               extraPreBwrapCmds = ''
                 ${old.extraPreBwrapCmds or ""}
-                export APPIMAGE=openbot
+                export APPIMAGE=${openbotExecutable}
               '';
 
               # OpenBot 0.77.0 removed --no-sandbox from its desktop entry.
@@ -92,7 +94,7 @@ in
       };
 
     linux =
-      { ... }:
+      { config, ... }:
       {
         home.file.".config/opencode/opencode.json".source =
           helpers.mkAssetsPath "/opencode-config/opencode.linux.json";
@@ -106,7 +108,7 @@ in
             Type=Application
             Name=OpenBot
             Comment=A local-first multi-agent desktop workspace.
-            Exec=openbot %U
+            Exec=${config.home.profileDirectory}/bin/openbot %U
             Icon=openbot
             Terminal=false
             StartupNotify=true
